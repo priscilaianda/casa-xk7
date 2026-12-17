@@ -1457,36 +1457,3 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&dbReady)c
 </script>
 </body>
 </html>
-  if(view==="cofrinho")renderCofre();
-}
-function renderAll(){renderAgua();renderView();renderBadges();$("whoBtn").textContent=role?nomeDe(role)+" ▾":"Quem está usando?"}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)show(b.dataset.go)});
-
-renderTipos();renderCats();
-show("inicio",true);
-renderAll();
-setInterval(()=>{checkAlarme();if(view==="inicio"||view==="rotina")renderView();if(alarmeOn)$("aguaProx").textContent=proxAlarmeTxt()},30000);
-checkAlarme();
-
-/* ---------- conectar à planilha ---------- */
-function pedirPin(msg){
-  $("pinMsg").textContent=msg||"Digite o código que a mamãe escolheu. Ele fica salvo neste aparelho.";
-  $("pinIn").value="";$("pinSheet").hidden=false;setTimeout(()=>$("pinIn").focus(),50);
-}
-async function carregar(){
-  try{aplicar(await API("load"))}
-  catch(e){if($("app").hidden)pedirPin("Não foi possível conectar. Confira a internet e tente de novo.");else{$("dbNote").hidden=false;$("dbNote").textContent="Não foi possível carregar os dados agora. Confira a internet."}}
-}
-$("pinOk").addEventListener("click",()=>{pin=$("pinIn").value.trim();if(!pin)return;lsSet("pin",pin);$("pinSheet").hidden=true;carregar()});
-$("pinIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("pinOk").click()});
-if(!pin)pedirPin();else carregar();
-// confere a cada 8 segundos se alguém mudou alguma coisa
-setInterval(async()=>{
-  if(!dbReady||document.hidden)return;
-  try{const v=await API("ver");if(v&&v.ver!==undefined&&v.ver!==ver)carregar()}catch(e){}
-},8000);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&dbReady)carregar()});
-}
-</script>
-</body>
-</html>
